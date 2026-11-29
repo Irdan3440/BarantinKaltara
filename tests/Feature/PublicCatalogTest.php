@@ -50,6 +50,11 @@ class PublicCatalogTest extends TestCase
             ->assertSee('AQ-01');
 
         $this->assertTrue(Cache::has('species.arwana-super-red'));
+
+        // Request kedua (cache HIT) juga harus berhasil tanpa error serialisasi kelas
+        $this->get('/spesies/arwana-super-red')
+            ->assertOk()
+            ->assertSee('Arwana Super Red');
     }
 
     public function test_unknown_species_slug_returns_404(): void
